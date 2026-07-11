@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <button onclick="changeBg()">Đổi màu nền</button>
+
+    <script>
+        // Hàm thay đổi màu nền body bằng mã màu Hex ngẫu nhiên
+        function changeBg() {
+            // Thiết lập giá trị backgroundColor ngẫu nhiên bằng cách chuyển đổi số thập phân ngẫu nhiên sang hệ Hex (cơ số 16)
+            document.body.style.backgroundColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
+        }
+    </script>
+</body>
+</html>

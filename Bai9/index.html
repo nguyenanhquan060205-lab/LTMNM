@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <input type="text" id="city" placeholder="Nhập tên thành phố">
+    <button onclick="getWeather()">Xem</button>
+    <div id="weather"></div>
+
+    <script>
+        // Hàm gửi truy vấn lấy thông tin thời tiết dựa trên thành phố nhập vào
+        function getWeather() {
+            let c = document.getElementById("city").value; // Lấy tên thành phố từ ô input
+
+            // Gửi GET request tới weather.php, mã hóa tên thành phố qua URL để bảo mật ký tự đặc biệt
+            fetch('weather.php?city=' + encodeURIComponent(c))
+                .then(res => res.json()) // Chuyển đổi chuỗi kết quả JSON nhận được thành Object JavaScript
+                .then(data => {
+                    // Render giao diện thẻ Card thời tiết vào khối div#weather bằng Template Literals
+                    document.getElementById("weather").innerHTML =
+                        `<h3>${c}</h3><p>Nhiệt độ: ${data.temp}°C</p><p>${data.desc}</p>`;
+                });
+        }
+    </script>
+</body>
+</html>

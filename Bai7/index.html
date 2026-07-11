@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <input type="text" id="kw" placeholder="Nhập từ khóa">
+    <button onclick="search()">Tìm kiếm</button>
+    <ul id="result"></ul>
+
+    <script>
+        // Hàm tìm kiếm sản phẩm và hiển thị kết quả bất đồng bộ
+        function search() {
+            let q = document.getElementById("kw").value; // Lấy giá trị chuỗi từ khóa từ input
+
+            // Gửi GET request tới search.php kèm theo tham số truy vấn đã được mã hóa an toàn qua encodeURIComponent
+            fetch('search.php?q=' + encodeURIComponent(q))
+                .then(res => res.json()) // Phân tích phản hồi JSON trả về từ server thành Object/Array
+                .then(data => {
+                    // Sử dụng map() để duyệt qua mảng kết quả và chuyển đổi thành một mảng các thẻ li, sau đó join() để nối thành một chuỗi HTML duy nhất
+                    document.getElementById("result").innerHTML = data.map(p =>
+                        `<li>${p.name} - ${p.price}</li>`
+                    ).join('');
+                });
+        }
+    </script>
+</body>
+</html>

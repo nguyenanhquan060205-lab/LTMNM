@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+<input type="number" id="age" placeholder="Nhập tuổi">
+<button onclick="checkAge()">Kiểm tra</button>
+<p id="result"></p>
+<script>
+    // Định nghĩa function handler xử lý logic kiểm tra tuổi
+    function checkAge() {
+        let age = document.getElementById("age").value; // Truy xuất value hiện tại từ input element
+
+        // Đánh giá biểu thức điều kiện so sánh và cập nhật text content hiển thị kết quả
+        if (age >= 18) {
+            document.getElementById("result").innerText = "Bạn đã đủ tuổi";
+        } else {
+            document.getElementById("result").innerText = "Bạn chưa đủ tuổi";
+        }
+    }
+</script>
+</body>
+</html>

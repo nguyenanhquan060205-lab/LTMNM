@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <input type="text" id="txt" placeholder="Nhập gì đó">
+    <button onclick="showText()">Hiển thị</button>
+    <div id="output"></div>
+
+    <script>
+        // Hàm hiển thị nội dung nhập từ ô input ra thẻ div
+        function showText() {
+            // Lấy value từ input và gán vào thuộc tính innerText của phần tử hiển thị kết quả
+            document.getElementById("output").innerText = document.getElementById("txt").value;
+        }
+    </script>
+</body>
+</html>

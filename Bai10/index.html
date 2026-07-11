@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>To-Do List</h2>
+        <div class="input-group">
+            <input type="text" id="todo-input" placeholder="Nhập công việc mới...">
+            <button onclick="addTodo()">Thêm</button>
+        </div>
+        <ul id="todo-list"></ul>
+    </div>
+
+    <script>
+        // Hàm tải toàn bộ danh sách việc cần làm từ server và render ra giao diện DOM
+        function loadTodos() {
+            fetch('todo.php?action=get')
+                .then(res => res.json())
+                .then(todos => {
+                    let list = document.getElementById("todo-list");
+                    list.innerHTML = ""; // Reset danh sách cũ
+
+                    todos.forEach(todo => {
+                        let li = document.createElement("li");
+
+                        // Khối bên trái chứa checkbox và chữ
+                        let leftDiv = document.createElement("div");
+                        leftDiv.className = "todo-left";
+                        
+                        // Checkbox đánh dấu trạng thái
+                        let checkbox = document.createElement("input");
+                        checkbox.type = "checkbox";
+                        checkbox.checked = todo.completed;
+                        checkbox.onclick = () => toggleTodo(todo.id);
+
+                        // Nội dung văn bản
+                        let span = document.createElement("span");
+                        span.className = "todo-text" + (todo.completed ? " completed" : "");
+                        span.innerText = todo.text;
+
+                        leftDiv.appendChild(checkbox);
+                        leftDiv.appendChild(span);
+
+                        // Nút Xóa bên phải
+                        let btn = document.createElement("button");
+                        btn.className = "btn-delete";
+                        btn.innerText = "Xóa";
+                        btn.onclick = () => deleteTodo(todo.id);
+
+                        li.appendChild(leftDiv);
+                        li.appendChild(btn);
+                        list.appendChild(li);
+                    });
+                });
+        }
+
+        // Hàm thêm công việc mới
+        function addTodo() {
+            let text = document.getElementById("todo-input").value;
+            if (text.trim() === "") return;
+
+            let formData = new FormData();
+            formData.append('text', text);
+
+            fetch('todo.php?action=add', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(() => {
+                document.getElementById("todo-input").value = "";
+                loadTodos();
+            });
+        }
+
+        // Hàm đảo trạng thái hoàn thành
+        function toggleTodo(id) {
+            let formData = new FormData();
+            formData.append('id', id);
+
+            fetch('todo.php?action=toggle', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(() => loadTodos());
+        }
+
+        // Hàm xóa công việc
+        function deleteTodo(id) {
+            let formData = new FormData();
+            formData.append('id', id);
+
+            fetch('todo.php?action=delete', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(() => loadTodos());
+        }
+
+        // Tải dữ liệu ban đầu
+        loadTodos();
+    </script>
+</body>
+</html>

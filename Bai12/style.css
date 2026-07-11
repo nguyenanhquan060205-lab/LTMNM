@@ -1,0 +1,68 @@
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f3f4f6; /* Nền xám nhạt nhẹ nhàng */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Đổ bóng mờ nhẹ */
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #111827;
+    text-align: center;
+}
+.form-group {
+    margin-bottom: 16px;
+}
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #374151;
+}
+input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+input:focus {
+    outline: none;
+    border-color: #2563eb; /* Viền xanh blue khi focus */
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+button:hover {
+    background-color: #1d4ed8;
+}
+#msg {
+    margin-top: 16px;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+}

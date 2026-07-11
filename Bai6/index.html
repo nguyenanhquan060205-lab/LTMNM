@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <table border="1" id="tbl"></table>
+
+    <script>
+        // Gọi Fetch API để đọc tập tin JSON sản phẩm tĩnh từ server
+        fetch('products.json')
+            .then(res => res.json()) // Chuyển đổi dữ liệu phản hồi (JSON string) thành mảng đối tượng JavaScript (Array of Objects)
+            .then(data => {
+                // Tạo tiêu đề bảng (table header)
+                let html = "<tr><th>Tên</th><th>Giá</th></tr>";
+
+                // Duyệt qua từng đối tượng sản phẩm p trong mảng data bằng vòng lặp forEach
+                data.forEach(p => {
+                    // Tạo một dòng mới tr với cột tên td và cột giá td sử dụng dữ liệu động
+                    html += `<tr><td>${p.name}</td><td>${p.price}</td></tr>`;
+                });
+
+                // Cập nhật cấu trúc bảng hoàn chỉnh vào thẻ table#tbl
+                document.getElementById("tbl").innerHTML = html;
+            });
+    </script>
+</body>
+</html>

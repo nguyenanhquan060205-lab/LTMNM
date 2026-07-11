@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1 id="time"></h1>
+
+    <script>
+        // Hàm gửi yêu cầu AJAX tới server để lấy thời gian mới nhất
+        function getTime() {
+            fetch('time.php') // Sử dụng Fetch API (gửi GET request bất đồng bộ) tới endpoint time.php
+                .then(res => res.text()) // Nhận phản hồi phản hồi (response) dưới dạng plain text
+                .then(data => {
+                    // Cập nhật chuỗi thời gian nhận được từ server lên thẻ h1#time
+                    document.getElementById("time").innerText = data;
+                });
+        }
+
+        // Thiết lập đồng hồ lặp gửi yêu cầu AJAX mỗi 5000 miligiây (5 giây)
+        setInterval(getTime, 5000);
+
+        // Kích hoạt hàm lấy thời gian ngay khi tải trang lần đầu tiên
+        getTime();
+    </script>
+</body>
+</html>

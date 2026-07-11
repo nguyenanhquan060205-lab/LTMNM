@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<!-- Form submit gọi hàm validateEmail(). return false để ngăn trang bị tải lại sau khi submit -->
+<form onsubmit="return validateEmail()">
+    <input type="text" id="email" placeholder="Nhập email">
+    <button type="submit">Kiểm tra</button>
+</form>
+<p id="msg"></p>
+
+<script>
+    // Hàm kiểm tra tính hợp lệ của định dạng email
+    function validateEmail() {
+        let email = document.getElementById("email").value; // Lấy giá trị chuỗi nhập vào từ input email
+        let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Biểu thức chính quy (Regex) kiểm tra định dạng email chuẩn
+
+        // Kiểm tra tính hợp lệ của email bằng regex.test
+        if (regex.test(email)) {
+            document.getElementById("msg").innerText = "Email hợp lệ";
+        } else {
+            document.getElementById("msg").innerText = "Email không hợp lệ";
+        }
+        return false; // Ngăn cản form thực hiện hành vi gửi dữ liệu mặc định (reload trang)
+    }
+</script>
+</body>
+</html>

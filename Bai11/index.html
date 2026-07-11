@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tỷ giá Ngoại tệ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Bảng tỷ giá ngoại tệ (Base: USD)</h2>
+        <table id="rate-table"></table>
+        <p id="update-status"></p>
+    </div>
+
+    <script>
+        // Hàm gửi yêu cầu AJAX lấy tỷ giá từ PHP
+        function loadRates() {
+            fetch('rates.php')
+                .then(res => res.json())
+                .then(data => {
+                    // Xây dựng cấu trúc hàng tiêu đề của bảng
+                    let html = "<tr><th>Ngoại tệ</th><th>Tỷ giá so với USD</th></tr>";
+                    let rates = data.rates;
+                    
+                    // Duyệt hiển thị thông tin các ngoại tệ chính
+                    let currencies = ["VND", "EUR", "JPY", "GBP", "AUD"];
+                    currencies.forEach(cur => {
+                        if (rates[cur]) {
+                            // Tạo dòng tr hiển thị mã tiền tệ và định dạng số tương ứng
+                            html += `<tr><td><strong>${cur}</strong></td><td>${rates[cur].toLocaleString()}</td></tr>`;
+                        }
+                    });
+
+                    // Gán chuỗi cấu trúc HTML vào table DOM
+                    document.getElementById("rate-table").innerHTML = html;
+                    document.getElementById("update-status").innerText = "Cập nhật lần cuối: " + new Date().toLocaleTimeString();
+                })
+                .catch(err => {
+                    // Hiển thị trạng thái lỗi nếu fetch thất bại
+                    document.getElementById("update-status").innerText = "Lỗi kết nối hoặc tải dữ liệu tỷ giá!";
+                    document.getElementById("update-status").style.color = "#dc2626";
+                });
+        }
+
+        // Thiết lập tự động cập nhật lại bảng tỷ giá sau mỗi 10 phút
+        setInterval(loadRates, 600000);
+
+        // Kích hoạt load dữ liệu ngay khi tải trang
+        loadRates();
+    </script>
+</body>
+</html>

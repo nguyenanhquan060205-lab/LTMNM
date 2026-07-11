@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <textarea id="chat" rows="10" cols="30" readonly></textarea><br>
+    <input type="text" id="msg">
+    <button onclick="send()">Gửi</button>
+
+    <script>
+        // Hàm tải toàn bộ lịch sử tin nhắn từ server về hiển thị lên textarea
+        function loadChat() {
+            fetch('chat.php') // Thực hiện GET request để lấy lịch sử tin nhắn
+                .then(res => res.json()) // Phân tích phản hồi nhận được từ JSON sang Array
+                .then(data => {
+                    // Nối các phần tử tin nhắn trong mảng thành chuỗi văn bản phân cách bởi ký tự xuống dòng (\n)
+                    document.getElementById("chat").value = data.join("\n");
+                });
+        }
+
+        // Hàm gửi tin nhắn mới lên server thông qua phương thức POST
+        function send() {
+            let formData = new FormData(); // Khởi tạo đối tượng FormData để đóng gói payload
+            formData.append('msg', document.getElementById("msg").value); // Đưa nội dung tin nhắn nhập vào form với key 'msg'
+
+            fetch('chat.php', {
+                method: 'POST', // Chỉ định phương thức HTTP gửi đi là POST
+                body: formData  // Đính kèm dữ liệu form vào request body
+            })
+            .then(() => {
+                document.getElementById("msg").value = ''; // Reset làm trống ô nhập tin nhắn sau khi gửi thành công
+                loadChat(); // Tải lại lịch sử chat ngay lập tức để cập nhật tin nhắn vừa gửi
+            });
+        }
+
+        // Thiết lập đồng hồ định kỳ gọi hàm loadChat mỗi 2000 miligiây (2 giây) để cập nhật tin nhắn mới liên tục (long-polling giả lập)
+        setInterval(loadChat, 2000);
+
+        // Gọi loadChat lần đầu tiên ngay khi tải trang xong
+        loadChat();
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <!-- 
+      Element thẻ img có gắn các bộ lắng nghe sự kiện inline:
+      - onmouseover: Kích hoạt khi rê chuột vào phần tử -> Thay đổi thuộc tính src thành 'img2.jpg'
+      - onmouseout: Kích hoạt khi di chuyển chuột ra ngoài -> Trả thuộc tính src về hình ban đầu 'img1.jpg'
+    -->
+    <img id="img" src="img1.jpg" width="200"
+         onmouseover="this.src='img2.jpg'"
+         onmouseout="this.src='img1.jpg'">
+</body>
+</html>

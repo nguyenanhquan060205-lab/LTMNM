@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký tài khoản</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Đăng ký tài khoản</h2>
+        <form id="regForm" onsubmit="return handleRegister()">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập (tối thiểu 5 ký tự)</label>
+                <input type="text" id="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu (tối thiểu 6 ký tự)</label>
+                <input type="password" id="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Nhập lại mật khẩu</label>
+                <input type="password" id="confirm_password" required>
+            </div>
+
+            <button type="submit">Đăng ký</button>
+        </form>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        // Hàm xử lý kiểm tra và gửi yêu cầu đăng ký
+        function handleRegister() {
+            let username = document.getElementById("username").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let confirmPassword = document.getElementById("confirm_password").value.trim();
+            let msg = document.getElementById("msg");
+
+            // 1. Validation dữ liệu phía Client
+            if (username.length < 5) {
+                msg.innerText = "Tên đăng nhập phải dài tối thiểu 5 ký tự!";
+                msg.style.color = "#dc2626"; // Đỏ cảnh báo lỗi
+                return false;
+            }
+
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                msg.innerText = "Email không đúng định dạng hợp lệ!";
+                msg.style.color = "#dc2626";
+                return false;
+            }
+
+            if (password.length < 6) {
+                msg.innerText = "Mật khẩu phải dài tối thiểu 6 ký tự!";
+                msg.style.color = "#dc2626";
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                msg.innerText = "Mật khẩu xác nhận không khớp!";
+                msg.style.color = "#dc2626";
+                return false;
+            }
+
+            // 2. Đóng gói dữ liệu bằng FormData
+            let formData = new FormData();
+            formData.append('username', username);
+            formData.append('email', email);
+            formData.append('password', password);
+
+            // Gửi dữ liệu đăng ký bất đồng bộ sang register.php bằng Fetch POST
+            fetch('register.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                msg.innerText = data.message;
+                if (data.success) {
+                    msg.style.color = "#16a34a"; // Xanh lá cây thành công
+                    document.getElementById("regForm").reset(); // Xóa dữ liệu form
+                } else {
+                    msg.style.color = "#dc2626";
+                }
+            })
+            .catch(err => {
+                msg.innerText = "Lỗi kết nối tới cơ sở dữ liệu hoặc máy chủ!";
+                msg.style.color = "#dc2626";
+            });
+
+            return false; // Chặn hành vi submit mặc định để không reload trang
+        }
+    </script>
+</body>
+</html>

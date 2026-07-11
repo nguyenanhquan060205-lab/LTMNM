@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <input type="text" id="item">
+    <button onclick="addItem()">Thêm</button>
+    <ul id="list"></ul>
+
+    <script>
+        // Hàm thêm một thẻ li mới chứa dữ liệu từ ô input vào danh sách ul
+        function addItem() {
+            let val = document.getElementById("item").value; // Đọc giá trị hiện tại của ô nhập liệu
+
+            if (val.trim() !== "") { // Đảm bảo chuỗi không rỗng hoặc chỉ toàn khoảng trắng
+                let li = document.createElement("li"); // Khởi tạo một phần tử DOM <li> mới
+                li.innerText = val; // Thiết lập nội dung văn bản cho phần tử <li>
+                document.getElementById("list").appendChild(li); // Thêm phần tử <li> vào cuối danh sách <ul>
+            }
+        }
+    </script>
+</body>
+</html>

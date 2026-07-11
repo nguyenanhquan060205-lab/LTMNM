@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <input type="text" id="name">
+    <button onclick="sayHello()">Gửi</button>
+    <p id="msg"></p>
+
+    <script>
+        // Hàm gửi tên lên server sử dụng phương thức POST bất đồng bộ
+        function sayHello() {
+            let formData = new FormData(); // Khởi tạo đối tượng FormData để đóng gói dữ liệu cặp key-value gửi đi
+            formData.append('name', document.getElementById("name").value); // Đưa giá trị nhập ở ô input tên vào payload với key 'name'
+
+            // Thực hiện gọi hàm Fetch API gửi request tới hello.php
+            fetch('hello.php', {
+                method: 'POST', // Chỉ định phương thức HTTP gửi đi là POST
+                body: formData  // Đính kèm dữ liệu form vào thân (body) của yêu cầu
+            })
+            .then(res => res.text()) // Nhận chuỗi phản hồi text thuần túy từ server
+            .then(data => {
+                // Hiển thị nội dung chuỗi chào mừng nhận được từ server lên thẻ p#msg
+                document.getElementById("msg").innerText = data;
+            });
+        }
+    </script>
+</body>
+</html>
