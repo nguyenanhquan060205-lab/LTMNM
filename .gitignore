@@ -1,0 +1,11 @@
+laravel/vendor/
+laravel/node_modules/
+laravel/.env
+laravel/storage/*.key
+laravel/storage/*.log
+laravel/public/build/
+laravel/public/hot/
+laravel/public/storage
+laravel/.phpunit.cache/
+.DS_Store
+Thumbs.db
