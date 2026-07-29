@@ -1,0 +1,17 @@
+/Lab09/vendor/
+/Lab09/node_modules/
+/Lab09/storage/framework/cache/*
+/Lab09/storage/framework/sessions/*
+/Lab09/storage/framework/views/*
+/Lab09/.env
+
+/Lab10/vendor/
+/Lab10/node_modules/
+/Lab10/storage/framework/cache/*
+/Lab10/storage/framework/sessions/*
+/Lab10/storage/framework/views/*
+/Lab10/.env
+
+*.log
+.DS_Store
+Thumbs.db
